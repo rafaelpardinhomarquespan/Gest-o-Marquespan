@@ -1,0 +1,6 @@
+{
+  "name": "Marquespan Alimentos - Gestão Comercial e Técnica",
+  "description": "Plataforma de gestão comercial, rotas, produtos, atendimento, equipamentos comodatados, escala técnica e suporte para a equipe Marquespan Alimentos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

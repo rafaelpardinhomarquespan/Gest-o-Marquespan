@@ -1,0 +1,78 @@
+{
+  "collections": {
+    "clientes": {
+      "description": "Clientes da plataforma e seus dados cadastrais, comerciais e de rota",
+      "documents": {
+        "sample-1": {
+          "id": "cli-101",
+          "codigoCadastro": "MQP-2041",
+          "nomeFantasia": "Panificadora Pão D'Ouro",
+          "razaoSocial": "Panificadora Pão D'Ouro Ltda",
+          "cnpj": "12.345.678/0001-90",
+          "cidade": "Campinas",
+          "uf": "SP",
+          "endereco": "Av. Francisco Glicério, 1420 - Centro",
+          "tipoSegmento": "Panificadora",
+          "dataCadastro": "2024-01-15",
+          "consultorId": "usr-1",
+          "consultorNome": "Carlos Eduardo Silva",
+          "contatoNome": "Dona Maria / Sr. João",
+          "telefone": "(19) 98765-4321",
+          "email": "contato@paodouro.com.br",
+          "status": "Ativo",
+          "nomeSupervisor": "Roberto Mendes",
+          "numeroRota": "Rota 04 - Campinas Central",
+          "vendaPaesDiaria": "1.800 un/dia",
+          "estimativaVendasDiaria": "R$ 1.200,00",
+          "trabalhaCom": "Pão Francês, Pão de Queijo, Bisnagas, Folhados",
+          "precoNegociado": "R$ 11,80 / kg",
+          "prazoNegociado": "28 dias boleto faturado",
+          "retornoComercialBoleto": "3,0% desconto por pontualidade",
+          "equipamentos": "2x Forno Turbo 10E Wictory, 2x Armário Crescimento, 2x Freezer 550L",
+          "bonificacao": "3 caixas Pão Francês na abertura",
+          "observacoes": "Cliente preferencial, entrega diária até as 06:00."
+        }
+      }
+    },
+    "atendimentos": {
+      "description": "Registro de visitas comerciais, treinamentos e suporte técnico",
+      "documents": {}
+    },
+    "vendasBonificacoes": {
+      "description": "Lançamentos de vendas, bonificações e amostras grátis",
+      "documents": {}
+    },
+    "equipamentos": {
+      "description": "Estoque de equipamentos em comodato nos clientes",
+      "documents": {}
+    },
+    "manutencoes": {
+      "description": "Chamados de assistência técnica e manutenção preventiva/corretiva",
+      "documents": {}
+    },
+    "equipe": {
+      "description": "Cadastro da equipe de consultores, supervisores e técnicos",
+      "documents": {}
+    },
+    "escalaTecnica": {
+      "description": "Escala semanal de técnicos de panificação e manutenção",
+      "documents": {}
+    },
+    "produtos": {
+      "description": "Catálogo de produtos congelados e industrializados",
+      "documents": {}
+    },
+    "chatMessages": {
+      "description": "Mensagens de chat interno da equipe",
+      "documents": {}
+    },
+    "chatChannels": {
+      "description": "Canais de comunicação interna",
+      "documents": {}
+    },
+    "driveFolders": {
+      "description": "Links de documentos no Google Drive",
+      "documents": {}
+    }
+  }
+}
