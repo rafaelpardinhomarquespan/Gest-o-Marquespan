@@ -439,9 +439,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [selectedClientId, setSelectedClientId] = useState<string | null>(null);
 
   // Helper for Firestore Sync
+  const cleanDataForFirestore = (obj: any): any => {
+    if (obj === null || obj === undefined) return null;
+    if (Array.isArray(obj)) {
+      return obj.map(item => cleanDataForFirestore(item));
+    }
+    if (typeof obj === 'object' && !(obj instanceof Date)) {
+      const cleaned: any = {};
+      Object.keys(obj).forEach(key => {
+        const val = obj[key];
+        if (val !== undefined) {
+          cleaned[key] = cleanDataForFirestore(val);
+        }
+      });
+      return cleaned;
+    }
+    return obj;
+  };
+
   const saveToFirestore = async (colName: string, id: string, data: any) => {
     try {
-      await setDoc(doc(db, colName, id), data, { merge: true });
+      const cleaned = cleanDataForFirestore(data);
+      await setDoc(doc(db, colName, id), cleaned, { merge: true });
     } catch (err) {
       console.error(`Error saving to Firestore [${colName}]:`, err);
     }
@@ -465,7 +484,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           if (snap.empty) {
             const batch = writeBatch(db);
             initialData.forEach(item => {
-              batch.set(doc(db, colName, item.id), item);
+              const cleaned = cleanDataForFirestore(item);
+              batch.set(doc(db, colName, item.id), cleaned);
             });
             await batch.commit();
           }
@@ -490,82 +510,104 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     seedAndSubscribe();
 
     // Subscribe to real-time Firestore updates across all devices
-    const unsubClientes = onSnapshot(collection(db, 'clientes'), (snap) => {
-      if (!snap.empty) {
-        const items = snap.docs.map(doc => doc.data() as Cliente);
-        setClientes(items);
-      }
-    });
+    const unsubClientes = onSnapshot(
+      collection(db, 'clientes'),
+      (snap) => {
+        const items = snap.docs.map(doc => ({ ...doc.data(), id: doc.id } as Cliente));
+        if (items.length > 0) setClientes(items);
+      },
+      (err) => console.error('Firestore Clientes Error:', err)
+    );
 
-    const unsubEquipe = onSnapshot(collection(db, 'equipe'), (snap) => {
-      if (!snap.empty) {
-        const items = snap.docs.map(doc => doc.data() as MembroEquipe);
-        setEquipe(items);
-      }
-    });
+    const unsubEquipe = onSnapshot(
+      collection(db, 'equipe'),
+      (snap) => {
+        const items = snap.docs.map(doc => ({ ...doc.data(), id: doc.id } as MembroEquipe));
+        if (items.length > 0) setEquipe(items);
+      },
+      (err) => console.error('Firestore Equipe Error:', err)
+    );
 
-    const unsubEquipamentos = onSnapshot(collection(db, 'equipamentos'), (snap) => {
-      if (!snap.empty) {
-        const items = snap.docs.map(doc => doc.data() as EquipamentoComodatado);
-        setEquipamentos(items);
-      }
-    });
+    const unsubEquipamentos = onSnapshot(
+      collection(db, 'equipamentos'),
+      (snap) => {
+        const items = snap.docs.map(doc => ({ ...doc.data(), id: doc.id } as EquipamentoComodatado));
+        if (items.length > 0) setEquipamentos(items);
+      },
+      (err) => console.error('Firestore Equipamentos Error:', err)
+    );
 
-    const unsubManutencoes = onSnapshot(collection(db, 'manutencoes'), (snap) => {
-      if (!snap.empty) {
-        const items = snap.docs.map(doc => doc.data() as AgendamentoManutencao);
-        setManutencoes(items);
-      }
-    });
+    const unsubManutencoes = onSnapshot(
+      collection(db, 'manutencoes'),
+      (snap) => {
+        const items = snap.docs.map(doc => ({ ...doc.data(), id: doc.id } as AgendamentoManutencao));
+        if (items.length > 0) setManutencoes(items);
+      },
+      (err) => console.error('Firestore Manutenções Error:', err)
+    );
 
-    const unsubVendas = onSnapshot(collection(db, 'vendasBonificacoes'), (snap) => {
-      if (!snap.empty) {
-        const items = snap.docs.map(doc => doc.data() as RegistroVendaBonificacao);
-        setVendasBonificacoes(items);
-      }
-    });
+    const unsubVendas = onSnapshot(
+      collection(db, 'vendasBonificacoes'),
+      (snap) => {
+        const items = snap.docs.map(doc => ({ ...doc.data(), id: doc.id } as RegistroVendaBonificacao));
+        if (items.length > 0) setVendasBonificacoes(items);
+      },
+      (err) => console.error('Firestore Vendas Error:', err)
+    );
 
-    const unsubAtendimentos = onSnapshot(collection(db, 'atendimentos'), (snap) => {
-      if (!snap.empty) {
-        const items = snap.docs.map(doc => doc.data() as Atendimento);
-        setAtendimentos(items);
-      }
-    });
+    const unsubAtendimentos = onSnapshot(
+      collection(db, 'atendimentos'),
+      (snap) => {
+        const items = snap.docs.map(doc => ({ ...doc.data(), id: doc.id } as Atendimento));
+        if (items.length > 0) setAtendimentos(items);
+      },
+      (err) => console.error('Firestore Atendimentos Error:', err)
+    );
 
-    const unsubEscala = onSnapshot(collection(db, 'escalaTecnica'), (snap) => {
-      if (!snap.empty) {
-        const items = snap.docs.map(doc => doc.data() as EscalaTecnicaSemanal);
-        setEscalaTecnica(items);
-      }
-    });
+    const unsubEscala = onSnapshot(
+      collection(db, 'escalaTecnica'),
+      (snap) => {
+        const items = snap.docs.map(doc => ({ ...doc.data(), id: doc.id } as EscalaTecnicaSemanal));
+        if (items.length > 0) setEscalaTecnica(items);
+      },
+      (err) => console.error('Firestore Escala Error:', err)
+    );
 
-    const unsubProdutos = onSnapshot(collection(db, 'produtos'), (snap) => {
-      if (!snap.empty) {
-        const items = snap.docs.map(doc => doc.data() as Produto);
-        setProdutos(items);
-      }
-    });
+    const unsubProdutos = onSnapshot(
+      collection(db, 'produtos'),
+      (snap) => {
+        const items = snap.docs.map(doc => ({ ...doc.data(), id: doc.id } as Produto));
+        if (items.length > 0) setProdutos(items);
+      },
+      (err) => console.error('Firestore Produtos Error:', err)
+    );
 
-    const unsubChatMsg = onSnapshot(collection(db, 'chatMessages'), (snap) => {
-      if (!snap.empty) {
-        const items = snap.docs.map(doc => doc.data() as ChatMessage);
-        setChatMessages(items);
-      }
-    });
+    const unsubChatMsg = onSnapshot(
+      collection(db, 'chatMessages'),
+      (snap) => {
+        const items = snap.docs.map(doc => ({ ...doc.data(), id: doc.id } as ChatMessage));
+        if (items.length > 0) setChatMessages(items);
+      },
+      (err) => console.error('Firestore ChatMsg Error:', err)
+    );
 
-    const unsubChatChan = onSnapshot(collection(db, 'chatChannels'), (snap) => {
-      if (!snap.empty) {
-        const items = snap.docs.map(doc => doc.data() as ChatChannel);
-        setChatChannels(items);
-      }
-    });
+    const unsubChatChan = onSnapshot(
+      collection(db, 'chatChannels'),
+      (snap) => {
+        const items = snap.docs.map(doc => ({ ...doc.data(), id: doc.id } as ChatChannel));
+        if (items.length > 0) setChatChannels(items);
+      },
+      (err) => console.error('Firestore ChatChan Error:', err)
+    );
 
-    const unsubDrive = onSnapshot(collection(db, 'driveFolders'), (snap) => {
-      if (!snap.empty) {
-        const items = snap.docs.map(doc => doc.data() as DriveFolder);
-        setDriveFolders(items);
-      }
-    });
+    const unsubDrive = onSnapshot(
+      collection(db, 'driveFolders'),
+      (snap) => {
+        const items = snap.docs.map(doc => ({ ...doc.data(), id: doc.id } as DriveFolder));
+        if (items.length > 0) setDriveFolders(items);
+      },
+      (err) => console.error('Firestore Drive Error:', err)
+    );
 
     return () => {
       unsubClientes();
